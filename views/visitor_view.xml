@@ -1,0 +1,67 @@
+<odoo>
+
+    <!-- Vista formulario -->
+    <record id="view_ip_visitor_form" model="ir.ui.view">
+        <field name="name">ip.visitor.form</field>
+        <field name="model">ip.visitor</field>
+        <field name="arch" type="xml">
+            <form string="IP Visitor Tracking">
+                <sheet>
+                    <group>
+                        <field name="api_key"/>
+                    </group>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button name="get_visitor_data"
+                                type="object"
+                                string="Registrar visita"
+                                class="oe_stat_button"/>
+                    </div>
+
+                    <group>
+                        <field name="ip"/>
+                        <field name="country"/>
+                        <field name="city"/>
+                        <field name="longitude"/>
+                        <field name="latitude"/>
+                        <field name="isp"/>
+                        <field name="organization"/>
+                        <field name="visit_time"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista tree -->
+    <record id="view_ip_visitor_tree" model="ir.ui.view">
+        <field name="name">ip.visitor.tree</field>
+        <field name="model">ip.visitor</field>
+        <field name="arch" type="xml">
+            <tree string="IP Visitors">
+                <field name="ip"/>
+                <field name="country"/>
+                <field name="city"/>
+                <field name="visit_time"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="action_ip_visitor" model="ir.actions.act_window">
+        <field name="name">IP Visitor Tracking</field>
+        <field name="res_model">ip.visitor</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menús -->
+    <menuitem id="menu_ip_visitor_root"
+              name="IP Visitor"
+              sequence="10"/>
+
+    <menuitem id="menu_ip_visitor"
+              name="Visitor Tracking"
+              parent="menu_ip_visitor_root"
+              action="action_ip_visitor"/>
+
+</odoo>
